@@ -70,6 +70,19 @@ services:
     - cart
     - user
     - rabbitmq
+  frontend:
+    image: frontend:1.0.0
+    build: ./frontend
+    container_name: frontend
+    ports:
+    - 80:80
+    depends_on:
+    - catalogue
+    - user
+    - cart
+    - shipping
+    - payment
+
 # docker network create roboshop
 # this will be the default network for all the services in this file
 networks:
