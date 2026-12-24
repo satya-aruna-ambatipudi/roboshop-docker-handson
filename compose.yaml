@@ -30,6 +30,13 @@ services:
     depends_on: 
     - catalogue  
     - redis
+  mysql:
+    image: mysql:1.0.0
+    build: ./mysql
+    container_name: mysql
+    environment:
+      MYSQL_ROOT_PASSWORD: "RoboShop@1"
+
 # docker network create roboshop
 # this will be the default network for all the services in this file
 networks:
