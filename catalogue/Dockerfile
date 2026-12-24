@@ -1,4 +1,4 @@
-FROM nodejs:24
+FROM node:24
 WORKDIR /app
 COPY *.json /app
 COPY *.js /app
