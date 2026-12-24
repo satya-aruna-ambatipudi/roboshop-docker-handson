@@ -100,7 +100,7 @@ networks:
     name: roboshop
 # creates named volumes
 volumes:
-  mongodb-data
-  redis-data
-  mysql-data
-  rabbitmq-data
+  mongodb-data:
+  redis-data:
+  mysql-data:
+  rabbitmq-data:
