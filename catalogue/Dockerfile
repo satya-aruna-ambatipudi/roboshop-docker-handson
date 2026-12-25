@@ -1,7 +1,7 @@
 # Stage 1: Install production dependencies
 FROM node:24.24.0-alpine3.25 AS builder
 WORKDIR /app
-COPY *.json server.js ./
+COPY *.json *.js ./
 RUN npm install
 
 # Stage 2: Minimal runtime image
