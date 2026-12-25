@@ -2,6 +2,7 @@
 FROM node:24.24.0-alpine3.25 AS builder
 WORKDIR /app
 COPY *.json ./
+COPY server.js ./
 RUN npm install
 
 # Stage 2: Minimal runtime image
@@ -10,10 +11,7 @@ WORKDIR /app
 RUN addgroup -S roboshop && adduser -S roboshop -G roboshop 
 RUN chown -R roboshop:roboshop /app
 # Copy only production node_modules and runtime application code
-COPY --from=builder /app/node_modules ./node_modules
-COPY package.json ./
-COPY server.js ./
-
+COPY --from=builder /app /app
 USER roboshop
 EXPOSE 8080
 CMD ["node", "server.js"]
