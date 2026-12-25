@@ -11,7 +11,7 @@ WORKDIR /app
 COPY --from=builder /app/node_modules ./node_modules
 COPY package.json ./
 COPY server.js ./
-RUN useradd robodhop
+RUN adduser robodhop
 USER roboshop
 EXPOSE 8080
 CMD ["node", "server.js"]
