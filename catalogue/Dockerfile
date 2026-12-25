@@ -2,7 +2,7 @@
 FROM node:24.24.0-alpine3.25 AS builder
 WORKDIR /app
 COPY *.json server.js ./
-roboshopUN npm install
+RUN npm install
 
 # Stage 2: Minimal runtime image
 FROM node:24.24.0-alpine3.25
