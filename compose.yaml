@@ -30,7 +30,7 @@ services:
     - mongodb  
     - redis
   cart:
-    image: csatyaaruna/art:1.0.0
+    image: satyaaruna/cart:1.0.0
     build: ./cart
     container_name: cart
     environment:
