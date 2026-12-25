@@ -10,6 +10,8 @@ services:
     image: satyaaruna/catalogue:1.0.0
     build: ./catalogue
     container_name: catalogue
+    environment:
+      MONGO_URL: "mongodb://mongodb:27017/catalogue"
     depends_on: 
     - mongodb
   redis:
