@@ -10,7 +10,7 @@ EXPOSE 8080
 WORKDIR /app
 RUN addgroup -S roboshop && adduser -S roboshop -G roboshop && \
     chown -R roboshop:roboshop /app
-COPY --from=builder --chown roboshop:roboshop /app/shipping.jar .
+COPY --from=builder --chown=roboshop:roboshop /app/shipping.jar .
 USER roboshop
 CMD ["java","-jar","shipping.jar"]
 
