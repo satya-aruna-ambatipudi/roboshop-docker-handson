@@ -1,19 +1,18 @@
 # Stage 1: Install production dependencies
 FROM node:24.24.0-alpine3.25 AS builder
 WORKDIR /app
-COPY *.json ./
-COPY server.js ./
-RUN npm install
+COPY *.json server.js ./
+roboshopUN npm install
 
 # Stage 2: Minimal runtime image
 FROM node:24.24.0-alpine3.25
+EXPOSE 8080
 WORKDIR /app
-RUN addgroup -S roboshop && adduser -S roboshop -G roboshop 
-RUN chown -R roboshop:roboshop /app
+RUN addgroup -S roboshop && adduser -S roboshop -G roboshop && \
+    chown -R roboshop:roboshop /app
 # Copy only production node_modules and runtime application code
 COPY --from=builder /app /app
 USER roboshop
-EXPOSE 8080
 CMD ["node", "server.js"]
 
 # # Stage 1: Install production dependencies
