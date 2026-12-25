@@ -1,5 +1,5 @@
 # Stage 1: Install production dependencies
-FROM node:24.24.0-alpine3.25 As builder
+FROM node:24.24.0-alpine3.25 AS builder
 WORKDIR /app
 COPY *.json /app
 COPY *.js /app
